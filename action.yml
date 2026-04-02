@@ -19,7 +19,7 @@ inputs:
     default: "false"
   check-name:
     description: Check name
-    required: false
+    required: true
     default: "Jacoco"
   github-token:
     description: GitHub token

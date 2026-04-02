@@ -1,11 +1,11 @@
 import * as core from "@actions/core";
 import * as path from "node:path";
 import * as fs from "node:fs";
-import { parseCSV } from "./lib/csv.js";
 import * as report from "./lib/report.js";
 import { generateMarkdownText } from "./lib/markdown.js";
 import * as github from "@actions/github";
 import { Octokit } from "@octokit/rest";
+import { parseCSV } from "./lib/util.js";
 
 const csvFile = path.join(
     process.env.GITHUB_WORKSPACE,

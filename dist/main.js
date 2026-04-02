@@ -29084,7 +29084,7 @@ function parseCSV(rawContent) {
     });
 }
 
-function percentage(covered, missed) {
+function calcPercentage(covered, missed) {
     const m = parseFloat(missed);
     const c = parseFloat(covered);
     if (m + c <= 0) {
@@ -29120,8 +29120,8 @@ function countTotalCoverage(classCoverage) {
     });
     return {
         Classes: classCoverage,
-        Coverage: percentage(totalCovered, totalMissed),
-        BranchCoverage: percentage(totalBranchCovered, totalBranchMissed)
+        Coverage: calcPercentage(totalCovered, totalMissed),
+        BranchCoverage: calcPercentage(totalBranchCovered, totalBranchMissed)
     };
 }
 
@@ -29135,7 +29135,7 @@ function generateMarkdownText(report) {
     r += "Class | Coverage | Branches\n";
     r += "------|----------|---------\n";
     report.Classes.forEach((c, _) => {
-        r += `${c.ClassName} | ${percentage(c.Covered, c.Missed)} | ${percentage(c.BranchCovered, c.BranchMissed)}\n`;
+        r += `${c.ClassName} | ${calcPercentage(c.Covered, c.Missed)} | ${calcPercentage(c.BranchCovered, c.BranchMissed)}\n`;
     });
     r += "\n\n";
     return r;
