@@ -1,0 +1,15 @@
+.github/
+coverage/
+dist/
+node_modules/
+testdata/
+.gitignore
+.prettierignore
+.prettierrc.yml
+action.yml
+eslint.config.mjs
+jest.config.js
+LICENSE
+package.json
+rollup.config.js
+yarn.lock

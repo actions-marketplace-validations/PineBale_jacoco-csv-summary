@@ -1,0 +1,78 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - "master"
+    paths:
+      - "lib/*.js"
+      - "action.yml"
+      - "eslint.config.mjs"
+      - "jest.config.js"
+      - "main.js"
+      - "package.json"
+      - "rollup.config.js"
+      - "yarn.lock"
+      - "testdata/jacoco.csv"
+  pull_request:
+    branches:
+      - "master"
+    paths:
+      - "lib/*.js"
+      - "action.yml"
+      - "eslint.config.mjs"
+      - "jest.config.js"
+      - "main.js"
+      - "package.json"
+      - "rollup.config.js"
+      - "yarn.lock"
+      - "testdata/jacoco.csv"
+  workflow_dispatch:
+
+
+jobs:
+  integration_test:
+    name: Integration test (${{ matrix.os }}) (write-check ${{ matrix.write-check }}) (write-summary ${{ matrix.write-summary }})
+
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+        write-check: [ true, false ]
+        write-summary: [ true, false ]
+    runs-on: ${{ matrix.os }}
+
+    permissions:
+      contents: read
+      checks: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: "yarn"
+
+      - name: Install
+        run: yarn install
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit test
+        run: npm run test
+
+      - name: Run
+        uses: ./
+        with:
+          csv-file: testdata/jacoco.csv
+          write-check: ${{ matrix.write-check }}
+          write-summary: ${{ matrix.write-summary }}
+          check-name: Coverage Report (Action test) (${{ matrix.os }}) (write-check ${{ matrix.write-check }}) (write-summary ${{ matrix.write-summary }})

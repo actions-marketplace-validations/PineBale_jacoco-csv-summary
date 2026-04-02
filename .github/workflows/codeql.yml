@@ -1,0 +1,53 @@
+name: CodeQL
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - "**/*.js"
+      - "!dist/**"
+      - "package.json"
+      - "yarn.lock"
+  push:
+    branches:
+      - master
+    paths:
+      - "**/*.js"
+      - "!dist/**"
+      - "package.json"
+      - "yarn.lock"
+  schedule:
+    - cron: "0 0 * * 0"
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language:
+          - javascript
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          config-file: ./.github/codeql/codeql-config.yml
+
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3

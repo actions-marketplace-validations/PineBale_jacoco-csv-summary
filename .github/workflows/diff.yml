@@ -1,0 +1,70 @@
+name: Diff
+
+on:
+  push:
+    branches:
+      - "master"
+    paths:
+      - "lib/*.js"
+      - "main.js"
+      - "package.json"
+      - "yarn.lock"
+  pull_request:
+    branches:
+      - "master"
+    paths:
+      - "lib/*.js"
+      - "main.js"
+      - "package.json"
+      - "yarn.lock"
+  workflow_dispatch:
+
+
+jobs:
+  diff:
+    timeout-minutes: 2
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: "yarn"
+
+      - name: Install
+        run: yarn install
+
+      - name: Package
+        run: npm run package
+
+      - name: Compare dist
+        id: diff
+        run: |
+          if [ ! -d dist/ ]; then
+            echo "Expected dist/ directory does not exist.  See status below:"
+            ls -la ./
+            exit 1
+          fi
+          if [ "$(git diff --ignore-space-at-eol --text dist/ | wc -l)" -gt "0" ]; then
+            echo "Detected uncommitted changes after build. See status below:"
+            git diff --ignore-space-at-eol --text dist/
+            exit 1
+          fi
+
+      - name: Upload Artifact
+        if: ${{ failure() && steps.diff.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist-${{ github.run_id }}
+          retention-days: 1
+          overwrite: true
+          path: dist/

@@ -1,0 +1,31 @@
+name: JaCoCo CSV summary
+author: PineBale
+description: Summarize JaCoCo code coverage CSV report and write to workflow job summary
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  csv-file:
+    description: Path to CSV report file
+    required: true
+  write-summary:
+    description: Write to job summary
+    required: false
+    default: "true"
+  write-check:
+    description: Write to check
+    required: false
+    default: "false"
+  check-name:
+    description: Check name
+    required: false
+    default: "Jacoco"
+  github-token:
+    description: GitHub token
+    required: true
+    default: ${{ github.token }}
+
+runs:
+  using: node24
+  main: dist/main.js
