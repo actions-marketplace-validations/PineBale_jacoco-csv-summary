@@ -1,8 +1,10 @@
 .github/
+.idea/
 coverage/
 dist/
 node_modules/
 testdata/
+.gitattributes
 .gitignore
 .prettierignore
 .prettierrc.yml
@@ -12,4 +14,5 @@ jest.config.js
 LICENSE
 package.json
 rollup.config.js
-yarn.lock
+pnpm-lock.yaml
+*.md

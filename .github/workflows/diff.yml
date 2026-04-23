@@ -8,7 +8,7 @@ on:
       - "lib/*.js"
       - "main.js"
       - "package.json"
-      - "yarn.lock"
+      - "pnpm-lock.yaml"
   pull_request:
     branches:
       - "master"
@@ -16,7 +16,7 @@ on:
       - "lib/*.js"
       - "main.js"
       - "package.json"
-      - "yarn.lock"
+      - "pnpm-lock.yaml"
   workflow_dispatch:
 
 
@@ -34,17 +34,23 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref || github.ref }}
           fetch-depth: 0
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v5
+        with:
+          version: 10
+          cache: true
+
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
           node-version: "24"
-          cache: "yarn"
+          cache: "pnpm"
 
       - name: Install
-        run: yarn install
+        run: pnpm i --frozen-lockfile
 
       - name: Package
-        run: npm run package
+        run: pnpm run package
 
       - name: Compare dist
         id: diff
