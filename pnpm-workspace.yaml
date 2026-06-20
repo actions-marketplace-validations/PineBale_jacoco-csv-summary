@@ -1,0 +1,5 @@
+strictDepBuilds: true
+packageManagerStrict: true
+
+allowBuilds:
+  unrs-resolver: true

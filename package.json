@@ -1,16 +1,16 @@
 {
   "name": "jacoco-csv-summary",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "",
   "main": "main.js",
   "type": "module",
   "scripts": {
-    "format:check": "npx prettier --check .",
-    "format:write": "npx prettier --write .",
-    "package": "npx rollup --config rollup.config.js",
-    "lint": "npx eslint .",
-    "lint:fix": "npx eslint . --fix",
+    "lint:check": "pnpm dlx eslint .",
+    "lint:fix": "pnpm dlx eslint . --fix",
+    "format:check": "pnpm dlx prettier --check .",
+    "format:write": "pnpm dlx prettier --write .",
+    "package": "pnpm dlx rollup --config rollup.config.js",
     "test": "cross-env NODE_OPTIONS=--experimental-vm-modules NODE_NO_WARNINGS=1 jest"
   },
   "keywords": [
@@ -20,31 +20,33 @@
   ],
   "license": "CC0-1.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=24",
+    "pnpm": ">=11"
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
     "@actions/github": "^9.1.1",
     "@octokit/rest": "^22.0.1",
-    "csv-parse": "^6.1.0"
+    "csv-parse": "^6.2.1"
   },
   "devDependencies": {
-    "@eslint/compat": "^2.0.5",
-    "@eslint/eslintrc": "^3.3.1",
-    "@eslint/js": "^9.38.0",
-    "@jest/globals": "^30.2.0",
-    "@rollup/plugin-commonjs": "^29.0.2",
+    "@eslint/compat": "^2.1.0",
+    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/js": "^9.39.4",
+    "@jest/globals": "^30.4.1",
+    "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "cross-env": "^10.1.0",
-    "eslint": "^9.38.0",
+    "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jest": "^29.0.1",
-    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-jest": "^29.15.2",
+    "eslint-plugin-prettier": "^5.5.6",
     "globals": "^17.6.0",
-    "jest": "^30.2.0",
-    "prettier": "^3.6.2",
-    "prettier-eslint": "^16.4.2",
-    "rollup": "^4.60.3"
-  }
+    "jest": "^30.4.2",
+    "prettier": "^3.8.4",
+    "prettier-eslint": "^17.1.1",
+    "rollup": "^4.62.2"
+  },
+  "packageManager": "pnpm@11.8.0+sha512.c1f5e7c4cb241c8f174b743851d82f42b802324afc8b0f116b96adb15aa06664948dde36960a3ba1079ba5b4b29dd0140135b94b5b5f5263592249d68e555f26"
 }

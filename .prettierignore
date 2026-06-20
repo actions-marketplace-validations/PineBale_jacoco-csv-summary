@@ -15,4 +15,5 @@ LICENSE
 package.json
 rollup.config.js
 pnpm-lock.yaml
+pnpm-workspace.yaml
 *.md

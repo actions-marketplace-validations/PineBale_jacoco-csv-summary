@@ -5,7 +5,7 @@ GitHub Action to summarize JaCoCo code coverage CSV report and write to workflow
 ## Usage
 
 ```yaml
-- uses: PineBale/jacoco-csv-summary@v1.0.1  # Refer to Releases for the latest version!
+- uses: PineBale/jacoco-csv-summary@v1.0.2  # Refer to Releases for the latest version!
   with:
     # Path to CSV report file. Required.
     csv-file: path/to/file.csv
